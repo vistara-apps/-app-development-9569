@@ -1,55 +1,49 @@
-import React, { useState } from 'react';
-import AppShell from './components/AppShell';
-import Dashboard from './components/Dashboard';
-import LessonPods from './components/LessonPods';
-import Progress from './components/Progress';
-import Achievements from './components/Achievements';
-import LessonPlayer from './components/LessonPlayer';
+import React, { useState } from 'react'
+import Sidebar from './components/Sidebar'
+import Dashboard from './components/Dashboard'
+import LessonPods from './components/LessonPods'
+import Progress from './components/Progress'
+import Profile from './components/Profile'
 
 function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
-  const [currentLesson, setCurrentLesson] = useState(null);
-
-  const handleStartLesson = (lesson) => {
-    setCurrentLesson(lesson);
-  };
-
-  const handleCompleteLesson = (score) => {
-    console.log(`Lesson completed with score: ${score}%`);
-    // Update lesson progress in real app
-    setCurrentLesson(null);
-  };
+  const [activeTab, setActiveTab] = useState('dashboard')
+  const [user, setUser] = useState({
+    name: 'Sarah Johnson',
+    email: 'sarah@example.com',
+    subscription: 'Family',
+    children: [
+      { id: 1, name: 'Emma', age: 8, level: 3 },
+      { id: 2, name: 'Luke', age: 10, level: 5 }
+    ]
+  })
 
   const renderContent = () => {
-    switch (activeTab) {
+    switch(activeTab) {
       case 'dashboard':
-        return <Dashboard />;
+        return <Dashboard user={user} />
       case 'lessons':
-        return <LessonPods onStartLesson={handleStartLesson} />;
+        return <LessonPods user={user} />
       case 'progress':
-        return <Progress />;
-      case 'achievements':
-        return <Achievements />;
+        return <Progress user={user} />
+      case 'profile':
+        return <Profile user={user} setUser={setUser} />
       default:
-        return <Dashboard />;
+        return <Dashboard user={user} />
     }
-  };
+  }
 
   return (
-    <div className="App">
-      <AppShell activeTab={activeTab} onTabChange={setActiveTab}>
-        {renderContent()}
-      </AppShell>
-
-      {currentLesson && (
-        <LessonPlayer
-          lesson={currentLesson}
-          onClose={() => setCurrentLesson(null)}
-          onComplete={handleCompleteLesson}
-        />
-      )}
+    <div className="min-h-screen gradient-bg">
+      <div className="flex max-w-7xl mx-auto">
+        <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} user={user} />
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <div className="animate-fadeIn">
+            {renderContent()}
+          </div>
+        </main>
+      </div>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
