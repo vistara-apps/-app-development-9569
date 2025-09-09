@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 210 15% 95%;
+    --color-accent: 30 80% 50%;
+    --color-primary: 210 80% 30%;
+    --color-surface: 210 15% 100%;
+    --color-text-primary: 210 15% 15%;
+    --color-text-secondary: 210 15% 40%;
+  }
+
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface rounded-lg shadow-card border border-white/20;
+  }
+  
+  .card-interactive {
+    @apply card hover:shadow-modal transition-all duration-300 cursor-pointer hover:scale-105;
+  }
+  
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
